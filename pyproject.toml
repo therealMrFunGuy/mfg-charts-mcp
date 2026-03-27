@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mfg-charts-mcp"
+version = "0.1.0"
+description = "22 Technical Analysis indicators + 12 chart pattern detectors via MCP"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.0.0",
+]
+
+[project.scripts]
+mfg-charts-mcp = "mfg_charts_mcp.server:mcp.run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mfg_charts_mcp"]
